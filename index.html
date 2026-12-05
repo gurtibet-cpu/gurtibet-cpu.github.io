@@ -91,12 +91,12 @@
   .paper .title { grid-column: 1; font-size: 19px; font-weight: 650; font-weight: 600; letter-spacing: -0.015em; line-height: 1.35; margin: 0; }
   .paper .meta { grid-column: 1; color: var(--muted); font-size: 14px; margin: 0; }
   .paper .meta em { color: var(--journal); font-weight: 600; }
-  .paper .meta em.award-line { display: block; margin-top: 7px; }
-  .paper .meta .status, .paper .meta .award {
+  .paper .meta .status, .paper .title .status, .paper .meta .award {
     display: inline-block; font-size: 11px; font-weight: 700; text-transform: uppercase;
     letter-spacing: 0.08em; padding: 2px 8px; border-radius: 999px; margin-right: 6px;
   }
-  .paper .meta .status { color: var(--accent); background: var(--accent-soft); }
+  .paper .meta .status, .paper .title .status { color: var(--accent); background: var(--accent-soft); }
+  .paper .title .status { margin: 0 0 0 6px; vertical-align: 3px; letter-spacing: 0.08em; white-space: nowrap; }
   .paper .meta .award { color: var(--award); background: var(--award-bg); }
   .paper .actions { grid-column: 2; grid-row: 1 / span 2; display: flex; flex-wrap: wrap; gap: 8px; justify-content: flex-end; }
 
@@ -258,11 +258,8 @@
 
   <div class="paper no-logo">
     <div class="body">
-      <p class="title">Losing Territorial Sovereignty and Resource Access: Computational Text Evidence from Turkey</p>
-      <p class="meta">
-        <span class="status">Under review</span>
-        <em class="award-line">Recipient of the 2026 Alexander George Best Paper Award, ISA Foreign Policy Analysis Section</em>
-      </p>
+      <p class="title">Losing Territorial Sovereignty and Resource Access: Computational Text Evidence from Turkey <span class="status">Under review</span></p>
+      <p class="meta"><em>– Recipient of the 2026 Alexander George Best Paper Award, ISA Foreign Policy Analysis Section</em></p>
       <div class="actions">
         <button class="btn" data-modal="m-textanalysis">Abstract</button>
       </div>
