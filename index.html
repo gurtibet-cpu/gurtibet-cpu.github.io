@@ -4,357 +4,151 @@
 <meta charset="utf-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1" />
 <title>Volkan Tibet Gur</title>
-<meta name="description" content="Volkan Tibet Gur — incoming Postdoctoral Research Associate at the KAPSARC School of Public Policy (2026–2027); Ph.D. in Political Science, Rutgers University. Research on energy, maritime disputes, climate politics, and corporate political activity." />
+<meta name="description" content="Volkan Tibet Gur — Postdoctoral Research Associate at the KAPSARC School of Public Policy; Ph.D. in Political Science, Rutgers University. Research on energy, maritime disputes, climate politics, and corporate political activity." />
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Source+Serif+4:wght@500;600&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
 <style>
+  /* Modern minimal + sidebar — 6-charcoal-amber */
   :root {
-    --bg: #fdfdfc;
+    --bg: #fcfcfb;
     --surface: #ffffff;
-    --text: #1f2430;
-    --muted: #5b6472;
-    --line: #e6e3dc;
-    --accent: #1f4068;
-    --accent-soft: #e9eef5;
-    --radius: 10px;
-    --max: 820px;
+    --text: #17181a;
+    --body: #303236;
+    --muted: #63666c;
+    --line: #e4e4e1;
+    --chip: #f1f1ee;
+    --award: #17181a;
+    --award-bg: #ecece8;
+    --journal: #2a78bd;
+    --accent: #b45309;
+    --accent-dark: #8f4207;
+    --accent-soft: #fdf0dc;
+    --side-bg: #17181a;
+    --side-line: #17181a;
+    --side-text: #ffffff;
+    --side-muted: #a5a7ac;
+    --side-hover: rgba(255,255,255,0.10);
+    --side-active-bg: #f59e0b;
+    --side-active-text: #17181a;
+    --side: 264px; --max: 980px;
   }
   * { box-sizing: border-box; }
   html, body { margin: 0; padding: 0; }
   body {
-    font-family: 'Inter', system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
-    background: var(--bg);
-    color: var(--text);
-    line-height: 1.6;
-    font-size: 16px;
-    -webkit-font-smoothing: antialiased;
-    min-height: 100vh;
+    font-family: 'Inter', system-ui, -apple-system, 'Segoe UI', sans-serif;
+    background: var(--bg); color: var(--text); font-size: 16px; line-height: 1.6;
+    -webkit-font-smoothing: antialiased; min-height: 100vh;
   }
   a { color: var(--accent); text-decoration: none; }
   a:hover { text-decoration: underline; }
 
-  /* Top nav */
-  nav.top {
-    position: sticky; top: 0; z-index: 50;
-    background: rgba(250,250,247,0.92);
-    backdrop-filter: saturate(180%) blur(8px);
-    border-bottom: 1px solid var(--line);
-  }
-  nav.top .inner {
-    max-width: var(--max);
-    margin: 0 auto;
-    padding: 14px 24px;
-    display: flex; gap: 22px; align-items: center;
-    flex-wrap: wrap;
-  }
-  nav.top .brand {
-    font-weight: 600;
-    margin-right: auto;
-    font-family: 'Source Serif 4', Georgia, serif;
-    font-size: 17px;
-  }
-  nav.top a {
-    color: var(--text);
-    font-size: 15px;
-    font-weight: 500;
-    padding: 4px 2px;
-    border-bottom: 2px solid transparent;
-  }
-  nav.top a:hover { color: var(--accent); text-decoration: none; }
-  nav.top a.active {
-    color: var(--accent);
-    border-bottom-color: var(--accent);
-  }
+  nav.top { position: fixed; left: 0; top: 0; bottom: 0; width: var(--side); z-index: 50; background: var(--side-bg); border-right: 1px solid var(--side-line); }
+  nav.top .inner { display: flex; flex-direction: column; align-items: flex-start; padding: 56px 26px; gap: 4px; }
+  nav.top .brand { color: var(--side-text); font-weight: 800; font-size: 27px; line-height: 1.08; letter-spacing: -0.035em; margin: 0 0 30px 14px; }
+  nav.top a { color: var(--side-muted); font-size: 15px; font-weight: 500; padding: 8px 14px; border-radius: 999px; }
+  nav.top a:hover { color: var(--side-text); background: var(--side-hover); text-decoration: none; }
+  nav.top a.active { color: var(--side-active-text); background: var(--side-active-bg); }
 
-  main { max-width: var(--max); margin: 0 auto; padding: 0 24px; }
+  main { margin-left: var(--side); max-width: 1010px; padding: 0 60px; }
 
-  /* Pages: only one visible at a time */
-  .page { display: none; padding: 48px 0 80px; }
+  .page { display: none; padding: 72px 0 88px; }
   .page.active { display: block; }
-  .page h1.page-title {
-    font-family: 'Source Serif 4', Georgia, serif;
-    font-size: 30px;
-    margin: 0 0 22px;
-    letter-spacing: -0.01em;
-  }
+  .page h1.page-title { font-size: 52px; font-weight: 800; letter-spacing: -0.035em; line-height: 1.05; margin: 0 0 26px; }
   .page h2.section-h {
-    font-family: 'Source Serif 4', Georgia, serif;
-    font-size: 22px;
-    margin: 36px 0 18px;
-    letter-spacing: -0.01em;
+    font-size: 30px; font-weight: 800; letter-spacing: -0.03em; line-height: 1.15;
+    margin: 72px 0 10px; padding-top: 18px; border-top: 3px solid var(--text);
   }
   .page h2.section-h:first-of-type { margin-top: 0; }
-  .page h3 { font-size: 16px; margin: 22px 0 6px; font-weight: 600; }
+  .page h3 { font-size: 13px; text-transform: uppercase; letter-spacing: 0.1em; color: var(--muted); margin: 26px 0 8px; font-weight: 600; }
   .page p { margin: 0 0 14px; }
   .page .muted { color: var(--muted); font-size: 14px; }
 
-  /* Home / Research page */
-  #home .hero {
-    display: grid;
-    grid-template-columns: 230px 1fr;
-    gap: 36px;
-    align-items: start;
-    padding: 8px 0 8px;
-  }
-  #home .hero img {
-    width: 230px; height: 230px;
-    border-radius: 50%;
-    object-fit: cover;
-    border: 1px solid var(--line);
-    background: #ddd;
-  }
-  #home .hero h1 {
-    font-family: 'Source Serif 4', Georgia, serif;
-    font-size: 34px;
-    margin: 0 0 4px;
-    letter-spacing: -0.01em;
-  }
-  #home .hero .name {
-    color: var(--muted); font-size: 16px; margin: 0 0 18px;
-  }
-  #home .hero .bio p {
-    font-size: 16px; line-height: 1.7; color: var(--text);
-    margin: 0 0 14px;
-  }
-  .pill-links {
-    display: flex; flex-wrap: wrap;
-    gap: 10px;
-    margin-top: 10px;
-  }
-  .pill-links a {
-    display: inline-flex;
-    align-items: center;
-    gap: 7px;
-    font-size: 13.5px;
-    font-weight: 500;
-    letter-spacing: 0.01em;
-    padding: 7px 14px 7px 11px;
-    border-radius: 999px;
-    background: var(--surface);
-    color: var(--text);
-    border: 1px solid var(--line);
-    box-shadow: 0 1px 2px rgba(20,25,35,0.04);
-    transition: transform 120ms ease, border-color 120ms ease, color 120ms ease, box-shadow 120ms ease;
-  }
-  .pill-links a svg {
-    width: 15px; height: 15px;
-    flex-shrink: 0;
-  }
-  .pill-links a:hover {
-    text-decoration: none;
-    border-color: var(--accent);
-    color: var(--accent);
-    transform: translateY(-1px);
-    box-shadow: 0 4px 10px rgba(31,64,104,0.10);
-  }
-  .pill-links a.email:hover    { color: #d44638; border-color: #d44638; }
-  .pill-links a.linkedin:hover { color: #0a66c2; border-color: #0a66c2; }
-  .pill-links a.twitter:hover  { color: #000; border-color: #000; }
-  .pill-links a.scholar:hover  { color: #4285f4; border-color: #4285f4; }
-  .pill-links a.cv:hover       { color: var(--accent); border-color: var(--accent); }
+  #home .hero { display: grid; grid-template-columns: 1fr 280px; gap: 56px; align-items: start; }
+  #home .hero img { order: 2; width: 280px; height: 340px; object-fit: cover; border-radius: 18px; background: #ddd; }
+  #home .hero .bio { order: 1; }
+  #home .hero h1 { font-size: 72px; font-weight: 800; letter-spacing: -0.045em; line-height: 1; margin: 0 0 26px; }
+  #home .hero .bio p { font-size: 18px; line-height: 1.65; color: var(--body); margin: 0 0 16px; }
 
-  /* CV page */
-  .cv-actions { display: flex; flex-wrap: wrap; gap: 8px; margin: 0 0 16px; }
-  .cv-viewer {
-    border: 1px solid var(--line);
-    border-radius: var(--radius);
-    overflow: hidden;
-    background: #fff;
-    margin: 0 0 12px;
+  .pill-links { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 24px; }
+  .pill-links a {
+    display: inline-flex; align-items: center; gap: 8px; font-size: 14px; font-weight: 600;
+    padding: 10px 18px 10px 14px; border-radius: 999px; background: var(--chip); color: var(--text);
+    transition: background 120ms ease, color 120ms ease;
   }
+  .pill-links a svg { width: 15px; height: 15px; flex-shrink: 0; }
+  .pill-links a:hover { text-decoration: none; background: var(--text); color: #fff; }
+
+  .cv-actions { display: flex; flex-wrap: wrap; gap: 8px; margin: 0 0 18px; }
+  .cv-viewer { border: 1px solid var(--line); border-radius: 14px; overflow: hidden; background: #fff; margin: 0 0 12px; }
   .cv-viewer iframe { display: block; width: 100%; height: 82vh; min-height: 620px; border: 0; }
 
-  @media (max-width: 600px) {
-    #home .hero { grid-template-columns: 1fr; }
-    #home .hero img { width: 160px; height: 160px; }
+  .paper { padding: 24px 0; border-bottom: 1px solid var(--line); display: block; }
+  .paper .body { display: grid; grid-template-columns: 1fr auto; gap: 6px 28px; align-items: start; min-width: 0; }
+  .paper .title { grid-column: 1; font-size: 19px; font-weight: 650; font-weight: 600; letter-spacing: -0.015em; line-height: 1.35; margin: 0; }
+  .paper .meta { grid-column: 1; color: var(--muted); font-size: 14px; margin: 0; }
+  .paper .meta em { color: var(--journal); font-weight: 600; }
+  .paper .meta .status, .paper .meta .award {
+    display: inline-block; font-size: 11px; font-weight: 700; text-transform: uppercase;
+    letter-spacing: 0.08em; padding: 2px 8px; border-radius: 999px; margin-right: 6px;
   }
-
-  /* Paper cards */
-  .paper {
-    border: 1px solid var(--line);
-    background: var(--surface);
-    border-radius: var(--radius);
-    padding: 18px 20px;
-    margin: 0 0 14px;
-    display: grid;
-    grid-template-columns: 64px 1fr;
-    gap: 18px;
-    align-items: start;
-  }
-  .paper.no-logo { grid-template-columns: 1fr; }
-  .paper .logo {
-    width: 64px; height: 64px;
-    border-radius: 8px;
-    object-fit: cover;
-    border: 1px solid var(--line);
-    background: #f7f5ef;
-  }
-  .paper .body { min-width: 0; }
-  .paper .title {
-    font-family: 'Source Serif 4', Georgia, serif;
-    font-weight: 600;
-    font-size: 17px;
-    line-height: 1.35;
-    margin: 0 0 4px;
-  }
-  .paper .meta { color: var(--muted); font-size: 14px; margin: 0 0 12px; }
-  .paper .meta em { color: #2a78bd; font-weight: 500; }
-  .paper .meta .status {
-    display: inline-block;
-    background: var(--accent-soft);
-    color: var(--accent);
-    padding: 2px 8px;
-    border-radius: 4px;
-    font-weight: 500;
-    font-size: 12.5px;
-    margin-right: 6px;
-  }
-  .paper .meta .award {
-    display: inline-block;
-    background: #fdf3d7;
-    color: #8a6d1f;
-    padding: 2px 8px;
-    border-radius: 4px;
-    font-weight: 500;
-    font-size: 12.5px;
-    margin-right: 6px;
-  }
-  .paper .actions { display: flex; flex-wrap: wrap; gap: 8px; }
-
-  @media (max-width: 520px) {
-    .paper { grid-template-columns: 1fr; }
-    .paper .logo { width: 48px; height: 48px; }
-  }
+  .paper .meta .status { color: var(--accent); background: var(--accent-soft); }
+  .paper .meta .award { color: var(--award); background: var(--award-bg); }
+  .paper .actions { grid-column: 2; grid-row: 1 / span 2; display: flex; flex-wrap: wrap; gap: 8px; justify-content: flex-end; }
 
   .btn {
-    display: inline-block;
-    border: 1px solid var(--line);
-    background: var(--surface);
-    color: var(--text);
-    font-size: 13px;
-    font-weight: 500;
-    padding: 6px 12px;
-    border-radius: 6px;
-    cursor: pointer;
-    font-family: inherit;
+    display: inline-block; border: 1.5px solid var(--text); background: transparent; color: var(--text);
+    font-size: 13px; font-weight: 600; padding: 7px 16px; border-radius: 999px; cursor: pointer; font-family: inherit;
   }
-  .btn:hover { border-color: var(--accent); color: var(--accent); text-decoration: none; }
-  .btn.primary { background: var(--accent); color: #fff; border-color: var(--accent); }
-  .btn.primary:hover { background: #16314f; color: #fff; }
+  .btn:hover { background: var(--text); color: #fff; text-decoration: none; }
+  .btn.primary { background: var(--accent); border-color: var(--accent); color: #fff; }
+  .btn.primary:hover { background: var(--accent-dark); border-color: var(--accent-dark); color: #fff; }
 
-  /* Lists */
   ul.clean { list-style: none; padding: 0; margin: 0 0 12px; }
-  ul.clean li {
-    padding: 12px 0;
-    border-bottom: 1px solid var(--line);
-    font-size: 15px;
-    display: flex;
-    flex-wrap: wrap;
-    gap: 6px 12px;
-    align-items: baseline;
-  }
-  ul.clean li:last-child { border-bottom: none; }
-  ul.clean .course { font-weight: 500; }
-  ul.clean .when { color: var(--muted); font-size: 13.5px; }
-  ul.clean .where { color: var(--muted); font-size: 13.5px; }
-  ul.clean .desc-btn { margin-left: auto; font-size: 12.5px; padding: 4px 10px; }
+  ul.clean li { padding: 18px 0; border-bottom: 1px solid var(--line); display: flex; flex-wrap: wrap; gap: 4px 14px; align-items: baseline; }
+  ul.clean .course { font-size: 17px; font-weight: 600; letter-spacing: -0.01em; }
+  ul.clean .when, ul.clean .where { color: var(--muted); font-size: 13.5px; }
+  ul.clean .desc-btn { margin-left: auto; font-size: 12.5px; padding: 5px 13px; }
 
-  /* Teaching banner */
-  figure.teaching-fig { margin: 0 0 28px; }
-  figure.teaching-fig img {
-    width: 100%;
-    max-height: 280px;
-    object-fit: cover;
-    border-radius: var(--radius);
-    border: 1px solid var(--line);
-    display: block;
-  }
+  figure.teaching-fig { margin: 0 0 44px; }
+  figure.teaching-fig img { width: 100%; max-height: 320px; object-fit: cover; border-radius: 18px; display: block; }
 
-  /* Themed sub-section header inside Working Papers */
-  .wip-list { margin: 0 0 8px; padding-left: 20px; }
-  .wip-list li { margin: 0 0 10px; line-height: 1.5; }
-  .theme-h {
-    display: flex;
-    align-items: center;
-    gap: 12px;
-    margin: 28px 0 14px;
-    font-family: 'Source Serif 4', Georgia, serif;
-    font-size: 13px;
-    font-weight: 600;
-    text-transform: uppercase;
-    letter-spacing: 0.14em;
-    color: var(--accent);
-  }
-  .theme-h::before {
-    content: "";
-    width: 22px; height: 2px;
-    background: var(--accent);
-    border-radius: 2px;
-    flex-shrink: 0;
-  }
-  .theme-h::after {
-    content: "";
-    flex: 1;
-    height: 1px;
-    background: linear-gradient(to right, var(--line), transparent);
-  }
-  .theme-h.alt { color: #6a4f1c; }
-  .theme-h.alt::before { background: #c89a3b; }
+  .wip-list { list-style: none; margin: 0 0 8px; padding: 0; counter-reset: wip; }
+  .wip-list li { counter-increment: wip; padding: 16px 0 16px 44px; border-bottom: 1px solid var(--line); position: relative; font-size: 17px; font-weight: 500; letter-spacing: -0.01em; line-height: 1.4; }
+  .wip-list li::before { content: counter(wip, decimal-leading-zero); position: absolute; left: 0; top: 18px; font-size: 12px; font-weight: 700; color: var(--muted); }
+  .theme-h { margin: 34px 0 0; font-size: 12px; font-weight: 700; text-transform: uppercase; letter-spacing: 0.12em; color: var(--accent); }
+  .theme-h.alt { color: var(--accent); }
 
-  ul.wip { list-style: none; padding: 0; margin: 0 0 8px; }
-  ul.wip li {
-    padding: 10px 0;
-    border-bottom: 1px dashed var(--line);
-    font-size: 15px;
-  }
-  ul.wip li:last-child { border-bottom: none; }
-
-  /* Modal */
-  .modal-backdrop {
-    position: fixed; inset: 0;
-    background: rgba(20,25,35,0.55);
-    display: none;
-    align-items: center; justify-content: center;
-    z-index: 100;
-    padding: 24px;
-  }
+  .modal-backdrop { position: fixed; inset: 0; background: rgba(13,15,18,0.6); display: none; align-items: center; justify-content: center; z-index: 100; padding: 24px; }
   .modal-backdrop.open { display: flex; }
-  .modal {
-    background: var(--surface);
-    border-radius: 12px;
-    max-width: 640px;
-    width: 100%;
-    max-height: 85vh;
-    overflow-y: auto;
-    padding: 28px 30px 24px;
-    box-shadow: 0 20px 50px rgba(0,0,0,0.18);
-    position: relative;
-  }
-  .modal h3 {
-    font-family: 'Source Serif 4', Georgia, serif;
-    font-size: 18px;
-    margin: 0 0 6px;
-    padding-right: 30px;
-    line-height: 1.35;
-  }
-  .modal .meta { color: var(--muted); font-size: 13.5px; margin: 0 0 16px; }
-  .modal p { margin: 0 0 12px; font-size: 15px; line-height: 1.65; }
-  .modal-close {
-    position: absolute; top: 14px; right: 14px;
-    background: none; border: none;
-    font-size: 24px; color: var(--muted); cursor: pointer;
-    line-height: 1; padding: 4px 8px;
-  }
-  .modal-close:hover { color: var(--text); }
+  .modal { background: var(--surface); border-radius: 20px; max-width: 680px; width: 100%; max-height: 85vh; overflow-y: auto; padding: 36px 38px 28px; box-shadow: 0 30px 80px rgba(0,0,0,0.25); position: relative; }
+  .modal h3 { font-size: 22px; font-weight: 800; letter-spacing: -0.025em; margin: 0 0 8px; padding-right: 30px; line-height: 1.25; }
+  .modal .meta { color: var(--muted); font-size: 13.5px; margin: 0 0 18px; }
+  .modal p { margin: 0 0 12px; font-size: 15.5px; line-height: 1.7; color: var(--body); }
+  .modal-close { position: absolute; top: 16px; right: 16px; background: var(--chip); border: none; border-radius: 50%; width: 34px; height: 34px; font-size: 20px; color: var(--text); cursor: pointer; line-height: 1; }
+  .modal-close:hover { background: var(--text); color: #fff; }
 
-  footer {
-    border-top: 1px solid var(--line);
-    padding: 24px 0 40px;
-    color: var(--muted);
-    font-size: 13px;
-    text-align: center;
+  footer { border-top: 1px solid var(--line); padding: 26px 0 44px; color: var(--muted); font-size: 13px; }
+
+  @media (max-width: 960px) {
+    nav.top { position: sticky; width: auto; bottom: auto; border-right: none; border-bottom: 1px solid var(--side-line); }
+    nav.top .inner { flex-direction: row; flex-wrap: wrap; align-items: center; padding: 14px 20px; gap: 4px; }
+    nav.top .brand { font-size: 18px; margin: 0 auto 0 0; }
+    nav.top a { font-size: 14px; padding: 6px 12px; }
+    main { margin-left: 0; padding: 0 24px; }
   }
+  @media (max-width: 760px) {
+    #home .hero { grid-template-columns: 1fr; gap: 28px; }
+    #home .hero img { order: 0; width: 180px; height: 215px; }
+    #home .hero h1 { font-size: 48px; }
+    .page { padding-top: 44px; }
+    .page h1.page-title { font-size: 40px; }
+    .paper .body { grid-template-columns: 1fr; }
+    .paper .actions { grid-column: 1; grid-row: auto; justify-content: flex-start; margin-top: 6px; }
+    nav.top .brand { flex-basis: 100%; }
+    nav.top a { padding: 6px 11px; }
+  }
+  .page { scroll-margin-top: 100vh; }
 </style>
 </head>
 <body>
@@ -378,8 +172,8 @@
     <img src="profilepic.avif" alt="Volkan Tibet Gur" onerror="this.style.background='#e6e3dc';this.removeAttribute('src');" />
     <div class="bio">
       <h1>Welcome,</h1>
-      <p>I will join the King Abdullah Petroleum Studies and Research Center (KAPSARC) School of Public Policy as a Postdoctoral Research Associate for the 2026–2027 academic year. I received my Ph.D. in Political Science from Rutgers University in 2026. My research examines how contemporary geopolitical and environmental risks reshape strategic behavior in international politics, with a focus on territorial disputes, energy/climate politics, and corporate political activity.</p>
-      <p>Methodologically, I combine computational text analysis, survey experiments, and quantitative models to capture how citizens, states, and firms adapt to shifting distributions of power, risk, and regulation. My research has previously appeared in <em>Economics &amp; Politics</em> and <em>Turkish Studies</em>.</p>
+      <p>I am a Postdoctoral Research Associate at the King Abdullah Petroleum Studies and Research Center (KAPSARC) School of Public Policy. I received my Ph.D. in Political Science from Rutgers University in October 2026. My research examines the causes of interstate resource conflicts and the political economy of firms' non-market strategies. Using innovative computational social science methods, I unpack the micro-foundations of interstate resource disputes and the conditions under which firms undertake costly political action to shape the policies designed to regulate their activities. My work sheds new light on both the drivers of resource conflicts and the expanding role of corporations in politics amid rising geopolitical and climate change-related risks.</p>
+      <p>Methodologically, I combine computational text analysis, survey experiments, and quantitative models to capture how citizens, states, and firms adapt to shifting distributions of power, risk, and regulation. My research has previously appeared in <em>Economics &amp; Politics</em> and <em>Turkish Studies</em>, and has been invited for revision and resubmission at <em>International Studies Quarterly</em>, <em>Conflict Management and Peace Science</em>, and <em>Business and Politics</em>.</p>
       <div class="pill-links">
         <a class="linkedin" href="https://www.linkedin.com/in/tibet-gur-a33390160" target="_blank" rel="noopener" aria-label="LinkedIn">
           <svg viewBox="0 0 24 24" aria-hidden="true" fill="currentColor"><path d="M20.45 20.45h-3.56v-5.57c0-1.33-.02-3.04-1.85-3.04-1.85 0-2.13 1.45-2.13 2.94v5.67H9.36V9h3.42v1.56h.05c.48-.9 1.65-1.85 3.4-1.85 3.64 0 4.31 2.39 4.31 5.5v6.24zM5.34 7.43a2.07 2.07 0 1 1 0-4.14 2.07 2.07 0 0 1 0 4.14zM7.12 20.45H3.56V9h3.56v11.45zM22.22 0H1.77C.79 0 0 .77 0 1.72v20.56C0 23.23.79 24 1.77 24h20.45C23.21 24 24 23.23 24 22.28V1.72C24 .77 23.21 0 22.22 0z"/></svg>
@@ -419,7 +213,7 @@
 
   <div class="paper no-logo">
     <div class="body">
-      <p class="title">Turkey's Isolation from the Eastern Mediterranean Gas Forum: Ideational Mechanisms and Material Interests</p>
+      <p class="title">Turkey's Isolation from the Eastern Mediterranean Gas Forum: Ideational Mechanisms and Material Interests in Energy Politics</p>
       <p class="meta">with Pınar İpek · <em>Turkish Studies</em>, 23(1), 2022</p>
       <div class="actions">
         <button class="btn" data-modal="m-emgf">Abstract</button>
@@ -584,7 +378,7 @@
 <!-- ========== CV ========== -->
 <section id="cv" class="page">
   <h1 class="page-title">CV</h1>
-  <p class="muted">Last updated September 2026.</p>
+  <p class="muted">Last updated December 2026.</p>
   <div class="cv-actions">
     <a class="btn primary" href="cv.pdf" target="_blank" rel="noopener">Open in new tab</a>
     <a class="btn" href="cv.pdf" download="Gur_CV.pdf">Download PDF</a>
@@ -618,7 +412,7 @@
 </section>
 
 <footer>
-  © <span id="yr"></span> Volkan Tibet Gur · Last updated September 2026
+  © <span id="yr"></span> Volkan Tibet Gur · Last updated December 2026
 </footer>
 
 </main>
@@ -661,7 +455,7 @@
       body: `In the United States and other countries, large private firms are increasingly more likely to take public political stances on controversial issues. Firms behave as ideological actors when they take sides in large public debates on social and economic issues. These stances may involve public speech, changes in the terms of service, or in internal reorganization and intrafirm actions. Despite the increase in firms' political actions, firms' ideological orientations remain unexamined. To answer this question, we collect corporate social responsibility statements from Fortune 1000 firms. Using semi-supervised topic models, we identify topics that reflect stances on environmental and social issues. We then examine if firms are more likely to take stances on political issues due to pragmatic or ideological factors. We find that while pragmatic considerations play a role, firms' political stances are more driven by the ideological orientation of employees and managers. This research contributes a novel measure of firm ideology and sheds new light on the determinants of corporate political activity.`
     },
     'm-emgf': {
-      title: "Turkey's Isolation from the Eastern Mediterranean Gas Forum: Ideational Mechanisms and Material Interests",
+      title: "Turkey's Isolation from the Eastern Mediterranean Gas Forum: Ideational Mechanisms and Material Interests in Energy Politics",
       meta: 'with Pınar İpek · Turkish Studies, 23(1), 2022',
       body: `The energy politics highlight rising tensions and new cooperative patterns in the Eastern Mediterranean region. We question the reasons for the lack of cooperation between Turkey and regional states during the regionalization process, in terms of offshore hydrocarbon resources development, between 2010 and 2020. In contrast to power-driven accounts for cooperation, we demonstrate the role of ideational mechanisms through framing analysis and process tracing. We argue that Turkey's isolation from the Eastern Mediterranean Gas Forum and shifts in Turkish foreign policy preferences are explained plausibly by cognitive priors, redefined causal ideas, and emulation of exogenous ideas.`
     },
