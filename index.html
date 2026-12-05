@@ -31,7 +31,7 @@
     --side-hover: rgba(255,255,255,0.10);
     --side-active-bg: #f59e0b;
     --side-active-text: #17181a;
-    --side: 264px; --max: 980px;
+    --max: 980px;
   }
   * { box-sizing: border-box; }
   html, body { margin: 0; padding: 0; }
@@ -43,14 +43,14 @@
   a { color: var(--accent); text-decoration: none; }
   a:hover { text-decoration: underline; }
 
-  nav.top { position: fixed; left: 0; top: 0; bottom: 0; width: var(--side); z-index: 50; background: var(--side-bg); border-right: 1px solid var(--side-line); }
-  nav.top .inner { display: flex; flex-direction: column; align-items: flex-start; padding: 56px 26px; gap: 4px; }
-  nav.top .brand { color: var(--side-text); font-weight: 800; font-size: 27px; line-height: 1.08; letter-spacing: -0.035em; margin: 0 0 30px 14px; }
-  nav.top a { color: var(--side-muted); font-size: 15px; font-weight: 500; padding: 8px 14px; border-radius: 999px; }
-  nav.top a:hover { color: var(--side-text); background: var(--side-hover); text-decoration: none; }
-  nav.top a.active { color: var(--side-active-text); background: var(--side-active-bg); }
+  nav.top { background: var(--side-bg); }
+  nav.top .inner { max-width: var(--max); margin: 0 auto; padding: 34px 28px 0; display: flex; flex-wrap: wrap; justify-content: center; gap: 4px; }
+  nav.top .brand { flex-basis: 100%; text-align: center; color: var(--side-text); font-weight: 800; font-size: 34px; letter-spacing: -0.035em; line-height: 1.1; margin-bottom: 20px; }
+  nav.top a { color: var(--side-muted); font-size: 14.5px; font-weight: 500; padding: 9px 18px 11px; border-radius: 10px 10px 0 0; border-top: 3px solid transparent; }
+  nav.top a:hover { color: var(--side-text); text-decoration: none; }
+  nav.top a.active { background: var(--bg); color: var(--text); font-weight: 700; border-top-color: var(--side-active-bg); }
 
-  main { margin-left: var(--side); max-width: 1010px; padding: 0 60px; }
+  main { max-width: var(--max); margin: 0 auto; padding: 0 28px; }
 
   .page { display: none; padding: 72px 0 88px; }
   .page.active { display: block; }
@@ -64,11 +64,14 @@
   .page p { margin: 0 0 14px; }
   .page .muted { color: var(--muted); font-size: 14px; }
 
-  #home .hero { display: grid; grid-template-columns: 1fr 280px; gap: 56px; align-items: start; }
-  #home .hero img { order: 2; width: 280px; height: 340px; object-fit: cover; border-radius: 18px; background: #ddd; }
-  #home .hero .bio { order: 1; }
-  #home .hero h1 { font-size: 72px; font-weight: 800; letter-spacing: -0.045em; line-height: 1; margin: 0 0 26px; }
-  #home .hero .bio p { font-size: 18px; line-height: 1.65; color: var(--body); margin: 0 0 16px; }
+  #home.page { padding-top: 52px; }
+  #home .hero { display: flex; flex-direction: column; align-items: center; max-width: 800px; margin: 0 auto; }
+  #home .hero img { width: 190px; height: 190px; border-radius: 50%; object-fit: cover; background: #ddd; border: 5px solid var(--surface); box-shadow: 0 0 0 1px var(--line), 0 14px 34px rgba(23,24,26,0.14); margin-bottom: 26px; }
+  #home .hero .bio { background: var(--surface); border: 1px solid var(--line); border-radius: 18px; padding: 36px 40px 32px; box-shadow: 0 6px 24px rgba(23,24,26,0.05); }
+  #home .hero h1 { font-size: 44px; font-weight: 800; letter-spacing: -0.04em; line-height: 1; margin: 0 0 18px; text-align: center; }
+  #home .hero .bio p { font-size: 17px; line-height: 1.7; color: var(--body); margin: 0 0 14px; }
+  #home .hero .bio em { color: var(--journal); font-weight: 600; }
+  #home .pill-links { justify-content: center; }
 
   .pill-links { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 24px; }
   .pill-links a {
@@ -130,23 +133,16 @@
 
   footer { border-top: 1px solid var(--line); padding: 26px 0 44px; color: var(--muted); font-size: 13px; }
 
-  @media (max-width: 960px) {
-    nav.top { position: sticky; width: auto; bottom: auto; border-right: none; border-bottom: 1px solid var(--side-line); }
-    nav.top .inner { flex-direction: row; flex-wrap: wrap; align-items: center; padding: 14px 20px; gap: 4px; }
-    nav.top .brand { font-size: 18px; margin: 0 auto 0 0; }
-    nav.top a { font-size: 14px; padding: 6px 12px; }
-    main { margin-left: 0; padding: 0 24px; }
-  }
   @media (max-width: 760px) {
-    #home .hero { grid-template-columns: 1fr; gap: 28px; }
-    #home .hero img { order: 0; width: 180px; height: 215px; }
-    #home .hero h1 { font-size: 48px; }
+    #home .hero img { width: 150px; height: 150px; }
+    #home .hero .bio { padding: 24px 20px; }
+    #home .hero h1 { font-size: 36px; }
     .page { padding-top: 44px; }
     .page h1.page-title { font-size: 40px; }
     .paper .body { grid-template-columns: 1fr; }
     .paper .actions { grid-column: 1; grid-row: auto; justify-content: flex-start; margin-top: 6px; }
-    nav.top .brand { flex-basis: 100%; }
-    nav.top a { padding: 6px 11px; }
+    nav.top .brand { font-size: 27px; }
+    nav.top a { padding: 8px 10px 10px; font-size: 13.5px; }
   }
   .page { scroll-margin-top: 100vh; }
 </style>
@@ -173,7 +169,7 @@
     <div class="bio">
       <h1>Welcome,</h1>
       <p>I am a Postdoctoral Research Associate at the King Abdullah Petroleum Studies and Research Center (KAPSARC) School of Public Policy. I received my Ph.D. in Political Science from Rutgers University in October 2026. My research examines the causes of interstate resource conflicts and the political economy of firms' non-market strategies. Using innovative computational social science methods, I unpack the micro-foundations of interstate resource disputes and the conditions under which firms undertake costly political action to shape the policies designed to regulate their activities. My work sheds new light on both the drivers of resource conflicts and the expanding role of corporations in politics amid rising geopolitical and climate change-related risks.</p>
-      <p>Methodologically, I combine computational text analysis, survey experiments, and quantitative models to capture how citizens, states, and firms adapt to shifting distributions of power, risk, and regulation. My research has previously appeared in <em>Economics &amp; Politics</em> and <em>Turkish Studies</em>, and has been invited for revision and resubmission at <em>International Studies Quarterly</em>, <em>Conflict Management and Peace Science</em>, and <em>Business and Politics</em>.</p>
+      <p>Methodologically, I combine computational text analysis, survey experiments, and quantitative models to capture how citizens, states, and firms adapt to shifting distributions of power, risk, and regulation. My research has previously appeared in <em>Economics &amp; Politics</em> and <em>Turkish Studies</em>, and has been invited to resubmit at <em>International Studies Quarterly</em>, <em>Conflict Management and Peace Science</em>, and <em>Business and Politics</em>.</p>
       <div class="pill-links">
         <a class="linkedin" href="https://www.linkedin.com/in/tibet-gur-a33390160" target="_blank" rel="noopener" aria-label="LinkedIn">
           <svg viewBox="0 0 24 24" aria-hidden="true" fill="currentColor"><path d="M20.45 20.45h-3.56v-5.57c0-1.33-.02-3.04-1.85-3.04-1.85 0-2.13 1.45-2.13 2.94v5.67H9.36V9h3.42v1.56h.05c.48-.9 1.65-1.85 3.4-1.85 3.64 0 4.31 2.39 4.31 5.5v6.24zM5.34 7.43a2.07 2.07 0 1 1 0-4.14 2.07 2.07 0 0 1 0 4.14zM7.12 20.45H3.56V9h3.56v11.45zM22.22 0H1.77C.79 0 0 .77 0 1.72v20.56C0 23.23.79 24 1.77 24h20.45C23.21 24 24 23.23 24 22.28V1.72C24 .77 23.21 0 22.22 0z"/></svg>
